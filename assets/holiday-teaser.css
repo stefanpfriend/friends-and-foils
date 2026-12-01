@@ -208,6 +208,127 @@
   color: var(--teaser-cream);
 }
 
+button.hunt-found-count {
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background .15s ease, border-color .15s ease;
+}
+
+button.hunt-found-count:hover,
+button.hunt-found-count:focus-visible {
+  background: #253a2d;
+  border-color: var(--teaser-gold);
+  outline: none;
+}
+
+.hunt-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.hunt-modal[hidden] {
+  display: none;
+}
+
+.hunt-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: #0b1c15c7;
+  backdrop-filter: blur(2px);
+}
+
+.hunt-modal-panel {
+  position: relative;
+  max-width: 480px;
+  width: 100%;
+  max-height: 90vh;
+  overflow: auto;
+  padding: clamp(20px, 4vw, 32px);
+  border: 1px solid #997451;
+  border-radius: 20px;
+  background: var(--teaser-green);
+  color: var(--teaser-cream);
+  box-shadow: 0 24px 60px #130e1280;
+}
+
+.hunt-modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid #997451;
+  background: #202c24;
+  color: var(--teaser-cream);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.hunt-modal-close:hover,
+.hunt-modal-close:focus-visible {
+  border-color: var(--teaser-gold);
+  outline: none;
+}
+
+.hunt-modal-photo {
+  display: block;
+  width: 100%;
+  margin: 14px 0;
+  border-radius: 14px;
+  border: 1px solid #997451;
+}
+
+.hunt-modal-caption {
+  margin: 0 0 18px;
+  font-weight: 700;
+}
+
+.hunt-modal-countdown {
+  padding-top: 16px;
+  border-top: 1px solid #536d55;
+}
+
+.hunt-countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin: 10px 0 12px;
+}
+
+.hunt-countdown-grid div {
+  text-align: center;
+  padding: 10px 4px;
+  border-radius: 10px;
+  background: #202c24;
+  border: 1px solid #536d55;
+}
+
+.hunt-countdown-grid strong {
+  display: block;
+  color: var(--teaser-gold);
+  font-size: 1.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.hunt-countdown-grid small {
+  color: var(--teaser-muted);
+  font-size: .75rem;
+}
+
+.hunt-modal-finale {
+  margin: 0;
+  color: var(--teaser-muted);
+  font-size: .9rem;
+}
+
 .holiday-teaser .hunt-found-count strong {
   color: var(--teaser-gold);
   font-size: 1.25rem;

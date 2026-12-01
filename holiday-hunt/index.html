@@ -28,7 +28,9 @@
           <p><span>Kickoff · Play and Trade Night</span><strong>Tue, Dec 1</strong><span>7–9:30 PM ET</span></p>
           <p><span>Wheel spins · Trade-night finale</span><strong>Tue, Dec 15</strong><span>7–9:30 PM ET</span></p>
         </div>
-        <p class="hunt-found-count"><strong><span id="ornaments-found">0</span> of 18</strong> ornaments found <small>Updated by the shop</small></p>
+        <button type="button" class="hunt-found-count hunt-found-trigger" id="huntFoundTrigger" aria-haspopup="dialog" aria-controls="huntFindModal">
+          <strong><span id="ornaments-found">1</span> of 18</strong> ornaments found <small>Updated by the shop · tap for the latest find →</small>
+        </button>
         <a class="teaser-link" href="#how-to-hunt">How to hunt <span aria-hidden="true">↓</span></a>
       </div>
       <div class="teaser-scene" aria-hidden="true">
@@ -121,4 +123,31 @@
     <span>© 2026 Friends &amp; Foils. An independent shop and event — not affiliated with or endorsed by Nintendo, The Pokémon Company, Wizards of the Coast, Ravensburger, Bandai, or any other publisher. All trademarks belong to their respective owners.</span>
     <span>friendsandfoils.com</span>
   </div>
-</footer><script src="/assets/app.js" defer></script></body></html>
+</footer>
+<div class="hunt-modal" id="huntFindModal" role="dialog" aria-modal="true" aria-labelledby="huntFindModalTitle" hidden>
+  <div class="hunt-modal-backdrop" data-hunt-close></div>
+  <div class="hunt-modal-panel">
+    <button type="button" class="hunt-modal-close" data-hunt-close aria-label="Close">&times;</button>
+    <p class="tag" id="huntFindModalTitle">Latest find</p>
+    <img class="hunt-modal-photo" id="huntFindPhoto" src="/assets/img/holiday-hunt/find-01-800.jpg" srcset="/assets/img/holiday-hunt/find-01-800.jpg 800w, /assets/img/holiday-hunt/find-01.jpg 1200w" sizes="(max-width: 520px) 90vw, 440px" alt="" />
+    <p class="hunt-modal-caption" id="huntFindCaption">Josh found the first ornament!</p>
+    <div class="hunt-modal-countdown">
+      <span class="tag">Wheel spins in</span>
+      <div class="hunt-countdown-grid" id="huntCountdown" aria-live="polite">
+        <div><strong id="huntCdDays">–</strong><small>days</small></div>
+        <div><strong id="huntCdHours">–</strong><small>hrs</small></div>
+        <div><strong id="huntCdMins">–</strong><small>min</small></div>
+        <div><strong id="huntCdSecs">–</strong><small>sec</small></div>
+      </div>
+      <p class="hunt-modal-finale">Tuesday, Dec 15, 7:00 PM ET at Trade Night</p>
+    </div>
+  </div>
+</div>
+<script>
+  /* Edit this array as ornaments get turned in — newest last, modal shows the last entry. */
+  window.HUNT_FINDS = [
+    { photo: "/assets/img/holiday-hunt/find-01.jpg", photo800: "/assets/img/holiday-hunt/find-01-800.jpg", caption: "Josh found the first ornament!" }
+  ];
+  window.HUNT_FINALE_UTC = "2026-12-16T00:00:00Z";
+</script>
+<script src="/assets/app.js" defer></script></body></html>

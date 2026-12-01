@@ -79,7 +79,63 @@ document.querySelectorAll('form.capture').forEach(wireCapture);
   stage.addEventListener('pointerleave', reset);
 })();
 
-/* ---- 3) Mobile nav --------------------------------------------------- */
+/* ---- 3) Holiday Hunt find modal + countdown (holiday-hunt page only) -- */
+(function(){
+  const trigger = document.getElementById('huntFoundTrigger');
+  const modal = document.getElementById('huntFindModal');
+  if(!trigger || !modal) return;
+  const finds = window.HUNT_FINDS || [];
+  const latest = finds[finds.length - 1];
+  if(latest){
+    const photo = document.getElementById('huntFindPhoto');
+    const caption = document.getElementById('huntFindCaption');
+    if(photo){
+      photo.src = latest.photo800 || latest.photo;
+      photo.srcset = (latest.photo800 ? latest.photo800 + ' 800w, ' : '') + latest.photo + ' 1200w';
+      photo.alt = latest.caption || '';
+    }
+    if(caption) caption.textContent = latest.caption || '';
+  }
+  let lastFocused = null;
+  function open(){
+    lastFocused = document.activeElement;
+    modal.hidden = false;
+    modal.querySelector('.hunt-modal-close').focus();
+    document.addEventListener('keydown', onKey);
+  }
+  function close(){
+    modal.hidden = true;
+    document.removeEventListener('keydown', onKey);
+    if(lastFocused) lastFocused.focus();
+  }
+  function onKey(e){ if(e.key === 'Escape') close(); }
+  trigger.addEventListener('click', open);
+  modal.querySelectorAll('[data-hunt-close]').forEach(function(el){ el.addEventListener('click', close); });
+
+  const finale = window.HUNT_FINALE_UTC ? new Date(window.HUNT_FINALE_UTC) : null;
+  const elDays = document.getElementById('huntCdDays');
+  const elHours = document.getElementById('huntCdHours');
+  const elMins = document.getElementById('huntCdMins');
+  const elSecs = document.getElementById('huntCdSecs');
+  if(finale && elDays){
+    function tick(){
+      const diff = finale.getTime() - Date.now();
+      if(diff <= 0){
+        elDays.textContent = elHours.textContent = elMins.textContent = elSecs.textContent = '0';
+        return;
+      }
+      const s = Math.floor(diff / 1000);
+      elDays.textContent = Math.floor(s / 86400);
+      elHours.textContent = String(Math.floor((s % 86400) / 3600)).padStart(2, '0');
+      elMins.textContent = String(Math.floor((s % 3600) / 60)).padStart(2, '0');
+      elSecs.textContent = String(s % 60).padStart(2, '0');
+    }
+    tick();
+    setInterval(tick, 1000);
+  }
+})();
+
+/* ---- 4) Mobile nav --------------------------------------------------- */
 (function(){
   const btn = document.getElementById('menuBtn');
   const links = document.getElementById('navlinks');

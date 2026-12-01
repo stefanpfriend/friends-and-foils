@@ -90,9 +90,14 @@ document.querySelectorAll('form.capture').forEach(wireCapture);
     const photo = document.getElementById('huntFindPhoto');
     const caption = document.getElementById('huntFindCaption');
     if(photo){
-      photo.src = latest.photo800 || latest.photo;
-      photo.srcset = (latest.photo800 ? latest.photo800 + ' 800w, ' : '') + latest.photo + ' 1200w';
-      photo.alt = latest.caption || '';
+      if(latest.photo){
+        photo.style.display = '';
+        photo.src = latest.photo800 || latest.photo;
+        photo.srcset = (latest.photo800 ? latest.photo800 + ' 800w, ' : '') + latest.photo + ' 1200w';
+        photo.alt = latest.caption || '';
+      } else {
+        photo.style.display = 'none';
+      }
     }
     if(caption) caption.textContent = latest.caption || '';
   }

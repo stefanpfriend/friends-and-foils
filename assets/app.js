@@ -85,7 +85,8 @@ document.querySelectorAll('form.capture').forEach(wireCapture);
   const modal = document.getElementById('huntFindModal');
   if(!trigger || !modal) return;
   const finds = window.HUNT_FINDS || [];
-  const latest = finds[finds.length - 1];
+  // Prefer the most recent find that has a photo; fall back to the latest find overall.
+  const latest = finds.slice().reverse().find(function(f){ return f.photo; }) || finds[finds.length - 1];
   if(latest){
     const photo = document.getElementById('huntFindPhoto');
     const caption = document.getElementById('huntFindCaption');

@@ -24,52 +24,31 @@
       <div class="teaser-copy">
         <span class="tag">Friends &amp; Foils Holiday Hunt</span>
         <h1 id="teaser-heading">Find an <em>ornament.</em></h1>
-        <div class="teaser-dates" id="finale">
-          <p><span>Kickoff · Play and Trade Night</span><strong>Tue, Dec 1</strong><span>7–9:30 PM ET</span></p>
-          <p><span>Wheel spins · Trade-night finale</span><strong>Tue, Dec 15</strong><span>7–9:30 PM ET</span></p>
+        <div class="hunt-hero-card">
+          <p class="hunt-hero-count"><strong><span id="ornaments-found">3</span> of 18</strong> ornaments found <span class="hunt-hero-left">· <span id="ornaments-left">15</span> left</span></p>
+          <div class="hunt-hero-countdown" aria-live="polite">
+            <span class="hunt-hero-countdown-label">Wheel spins in</span>
+            <div class="hunt-countdown-grid" id="huntCountdown">
+              <div><strong id="huntCdDays">–</strong><small>days</small></div>
+              <div><strong id="huntCdHours">–</strong><small>hrs</small></div>
+              <div><strong id="huntCdMins">–</strong><small>min</small></div>
+              <div><strong id="huntCdSecs">–</strong><small>sec</small></div>
+            </div>
+          </div>
+          <div class="hunt-hero-dates">
+            <p><span>Kickoff · Play and Trade Night</span><strong>Tue, Dec 1 · 7–9:30 PM ET</strong></p>
+            <p><span>Wheel spins · Trade-night finale</span><strong>Tue, Dec 15 · 7–9:30 PM ET</strong></p>
+          </div>
         </div>
-        <button type="button" class="hunt-found-count hunt-found-trigger" id="huntFoundTrigger" aria-haspopup="dialog" aria-controls="huntFindModal">
-          <strong><span id="ornaments-found">3</span> of 18</strong> ornaments found <small>Updated by the shop · tap for the latest find →</small>
-        </button>
         <a class="teaser-link" href="#how-to-hunt">How to hunt <span aria-hidden="true">↓</span></a>
       </div>
-      <div class="teaser-scene" aria-hidden="true">
-        <svg viewBox="0 0 420 340" xmlns="http://www.w3.org/2000/svg" focusable="false">
-          <defs>
-            <linearGradient id="tree-green" x1="0" x2="1" y1="0" y2="1" gradientUnits="objectBoundingBox">
-              <stop stop-color="#6cad82"/><stop offset=".46" stop-color="#367254"/><stop offset="1" stop-color="#143e2e"/>
-            </linearGradient>
-            <radialGradient id="tree-glow">
-              <stop stop-color="#e8b967" stop-opacity=".26"/><stop offset="1" stop-color="#e8b967" stop-opacity="0"/>
-            </radialGradient>
-          </defs>
-          <ellipse cx="210" cy="171" rx="180" ry="160" fill="url(#tree-glow)"/>
-          <circle cx="210" cy="166" r="133" fill="none" stroke="#e7bf79" stroke-opacity=".19"/>
-          <g fill="#f9db9c">
-            <path d="M75 83l2 8 8 2-8 2-2 8-2-8-8-2 8-2zm265 54 2 6 6 2-6 2-2 6-2-6-6-2 6-2zM315 70l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>
-            <circle cx="114" cy="127" r="2"/><circle cx="290" cy="104" r="2"/><circle cx="65" cy="177" r="2"/><circle cx="350" cy="191" r="2"/>
-          </g>
-          <ellipse cx="210" cy="292" rx="140" ry="15" fill="#0b1c15" opacity=".58"/>
-          <path d="M87 289q54-8 123-6 68-3 121 7" fill="none" stroke="#b8cba8" stroke-opacity=".4" stroke-linecap="round" stroke-width="3"/>
-          <g class="teaser-tree">
-            <path d="M198 250h24v41h-24z" fill="#8b5140"/>
-            <path d="M205 252h17v39h-17z" fill="#64382f"/>
-            <path d="M209 59q-15 33-54 69l25 1q-17 27-48 52l28 1q-28 39-63 69 19 13 48 5 30 14 62 5 32 11 68-3 31 9 50-6-40-34-65-68l29-2q-32-26-50-52l26-3q-39-33-56-68z" fill="url(#tree-green)" stroke="#92bd8e" stroke-opacity=".4" stroke-width="2"/>
-            <path d="M155 128q55 17 109-1M132 181q79 27 156 1M98 250q107 31 226 2" fill="none" stroke="#163d2d" stroke-opacity=".58" stroke-width="3" stroke-linecap="round"/>
-            <path d="M173 133q35 19 69 18m-88 42q60 26 115 7m-144 39q83 27 171 3" fill="none" stroke="#efc773" stroke-opacity=".9" stroke-width="2" stroke-linecap="round"/>
-            <path d="M210 35l5 11 12 1-9 8 3 12-11-6-10 6 2-12-9-8 12-1z" fill="#f6cd81" stroke="#ffe6ad" stroke-width="1.5"/>
-            <g fill="#cf6358" stroke="#f7ab91" stroke-width="1.4">
-              <circle cx="191" cy="122" r="6"/><circle cx="234" cy="174" r="8"/><circle cx="170" cy="217" r="8"/><circle cx="261" cy="228" r="7"/>
-            </g>
-            <g fill="#ffde95">
-              <circle cx="213" cy="105" r="3"/><circle cx="216" cy="148" r="3"/><circle cx="183" cy="170" r="3"/><circle cx="202" cy="205" r="3"/><circle cx="246" cy="205" r="3"/><circle cx="221" cy="240" r="4"/><circle cx="151" cy="247" r="3"/><circle cx="283" cy="247" r="3"/>
-            </g>
-          </g>
-          <g class="teaser-grass" fill="none" stroke="#7baa7c" stroke-width="4" stroke-linecap="round">
-            <path d="M107 289q-3-15-15-24m17 23q4-18 13-29m-12 29 18-13"/>
-            <path d="M313 289q-3-12-16-21m17 21q1-17 13-27m-12 27 17-11"/>
-          </g>
-        </svg>
+      <div class="teaser-scene hunt-carousel" id="huntCarousel">
+        <div class="hunt-carousel-frame">
+          <img class="hunt-carousel-img is-active" src="/assets/img/holiday-hunt/ornament-pikachu.jpg" alt="Pikachu ornament close-up, one of the 18 hidden in the shop">
+          <img class="hunt-carousel-img" src="/assets/img/holiday-hunt/ornament-eevee.jpg" alt="Eevee ornament close-up, one of the 18 hidden in the shop">
+          <img class="hunt-carousel-img" src="/assets/img/holiday-hunt/ornament-gengar.jpg" alt="Gengar ornament close-up, one of the 18 hidden in the shop">
+        </div>
+        <button type="button" class="hunt-carousel-pause" id="huntCarouselPause" aria-pressed="false">Pause</button>
       </div>
     </div>
   </section>
@@ -124,32 +103,9 @@
     <span>friendsandfoils.com</span>
   </div>
 </footer>
-<div class="hunt-modal" id="huntFindModal" role="dialog" aria-modal="true" aria-labelledby="huntFindModalTitle" hidden>
-  <div class="hunt-modal-backdrop" data-hunt-close></div>
-  <div class="hunt-modal-panel">
-    <button type="button" class="hunt-modal-close" data-hunt-close aria-label="Close">&times;</button>
-    <p class="tag" id="huntFindModalTitle">Latest find</p>
-    <img class="hunt-modal-photo" id="huntFindPhoto" src="/assets/img/holiday-hunt/find-01-800.jpg" srcset="/assets/img/holiday-hunt/find-01-800.jpg 800w, /assets/img/holiday-hunt/find-01.jpg 1200w" sizes="(max-width: 520px) 90vw, 440px" alt="" />
-    <p class="hunt-modal-caption" id="huntFindCaption">Josh found the first ornament!</p>
-    <div class="hunt-modal-countdown">
-      <span class="tag">Wheel spins in</span>
-      <div class="hunt-countdown-grid" id="huntCountdown" aria-live="polite">
-        <div><strong id="huntCdDays">–</strong><small>days</small></div>
-        <div><strong id="huntCdHours">–</strong><small>hrs</small></div>
-        <div><strong id="huntCdMins">–</strong><small>min</small></div>
-        <div><strong id="huntCdSecs">–</strong><small>sec</small></div>
-      </div>
-      <p class="hunt-modal-finale">Tuesday, Dec 15, 7:00 PM ET at Trade Night</p>
-    </div>
-  </div>
-</div>
 <script>
-  /* Edit this array as ornaments get turned in — newest last, modal shows the last entry. */
-  window.HUNT_FINDS = [
-    { photo: "/assets/img/holiday-hunt/find-01.jpg", photo800: "/assets/img/holiday-hunt/find-01-800.jpg", caption: "Found by Josh M. — the Eevee ornament!" },
-    { caption: "Found by Ryan N.!" },
-    { caption: "Found by Lisa N.!" }
-  ];
+  /* Edit ornaments-found above as finds get turned in — ornaments-left is computed from it. */
   window.HUNT_FINALE_UTC = "2026-12-16T00:00:00Z";
+  window.HUNT_TOTAL_ORNAMENTS = 18;
 </script>
 <script src="/assets/app.js" defer></script></body></html>

@@ -79,44 +79,15 @@ document.querySelectorAll('form.capture').forEach(wireCapture);
   stage.addEventListener('pointerleave', reset);
 })();
 
-/* ---- 3) Holiday Hunt find modal + countdown (holiday-hunt page only) -- */
+/* ---- 3) Holiday Hunt hero: found/left count, countdown, photo carousel
+   (holiday-hunt page only) ------------------------------------------- */
 (function(){
-  const trigger = document.getElementById('huntFoundTrigger');
-  const modal = document.getElementById('huntFindModal');
-  if(!trigger || !modal) return;
-  const finds = window.HUNT_FINDS || [];
-  // Prefer the most recent find that has a photo; fall back to the latest find overall.
-  const latest = finds.slice().reverse().find(function(f){ return f.photo; }) || finds[finds.length - 1];
-  if(latest){
-    const photo = document.getElementById('huntFindPhoto');
-    const caption = document.getElementById('huntFindCaption');
-    if(photo){
-      if(latest.photo){
-        photo.style.display = '';
-        photo.src = latest.photo800 || latest.photo;
-        photo.srcset = (latest.photo800 ? latest.photo800 + ' 800w, ' : '') + latest.photo + ' 1200w';
-        photo.alt = latest.caption || '';
-      } else {
-        photo.style.display = 'none';
-      }
-    }
-    if(caption) caption.textContent = latest.caption || '';
+  const foundEl = document.getElementById('ornaments-found');
+  const leftEl = document.getElementById('ornaments-left');
+  if(foundEl && leftEl && window.HUNT_TOTAL_ORNAMENTS){
+    const found = parseInt(foundEl.textContent, 10) || 0;
+    leftEl.textContent = Math.max(0, window.HUNT_TOTAL_ORNAMENTS - found);
   }
-  let lastFocused = null;
-  function open(){
-    lastFocused = document.activeElement;
-    modal.hidden = false;
-    modal.querySelector('.hunt-modal-close').focus();
-    document.addEventListener('keydown', onKey);
-  }
-  function close(){
-    modal.hidden = true;
-    document.removeEventListener('keydown', onKey);
-    if(lastFocused) lastFocused.focus();
-  }
-  function onKey(e){ if(e.key === 'Escape') close(); }
-  trigger.addEventListener('click', open);
-  modal.querySelectorAll('[data-hunt-close]').forEach(function(el){ el.addEventListener('click', close); });
 
   const finale = window.HUNT_FINALE_UTC ? new Date(window.HUNT_FINALE_UTC) : null;
   const elDays = document.getElementById('huntCdDays');
@@ -138,6 +109,42 @@ document.querySelectorAll('form.capture').forEach(wireCapture);
     }
     tick();
     setInterval(tick, 1000);
+  }
+})();
+
+(function(){
+  const carousel = document.getElementById('huntCarousel');
+  if(!carousel) return;
+  const imgs = carousel.querySelectorAll('.hunt-carousel-img');
+  const pauseBtn = document.getElementById('huntCarouselPause');
+  if(!imgs.length) return;
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let index = Array.prototype.findIndex.call(imgs, function(img){ return img.classList.contains('is-active'); });
+  if(index < 0) index = 0;
+  let timer = null;
+  function show(n){
+    imgs.forEach(function(img, i){ img.classList.toggle('is-active', i === n); });
+  }
+  function next(){ index = (index + 1) % imgs.length; show(index); }
+  function start(){ if(timer) return; timer = setInterval(next, 4000); }
+  function stop(){ if(timer){ clearInterval(timer); timer = null; } }
+  function setPauseLabel(playing){
+    if(!pauseBtn) return;
+    pauseBtn.textContent = playing ? 'Pause' : 'Play';
+    pauseBtn.setAttribute('aria-pressed', playing ? 'false' : 'true');
+  }
+  show(index);
+  if(!prefersReduced){
+    start();
+    setPauseLabel(true);
+  } else {
+    setPauseLabel(false);
+  }
+  if(pauseBtn){
+    pauseBtn.addEventListener('click', function(){
+      if(timer){ stop(); setPauseLabel(false); }
+      else { start(); setPauseLabel(true); }
+    });
   }
 })();
 

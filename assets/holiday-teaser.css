@@ -195,3 +195,26 @@
   12%, 34% { transform: skewX(4deg); }
   23% { transform: skewX(-4deg); }
 }
+
+.holiday-teaser .hunt-found-count {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 0 18px;
+  padding: 10px 14px;
+  border: 1px solid #997451;
+  border-radius: 12px;
+  background: #202c24;
+  color: var(--teaser-cream);
+}
+
+.holiday-teaser .hunt-found-count strong {
+  color: var(--teaser-gold);
+  font-size: 1.25rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.holiday-teaser .hunt-found-count small {
+  display: block;
+  color: var(--teaser-muted);
+}
